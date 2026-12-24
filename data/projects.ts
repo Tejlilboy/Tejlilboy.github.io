@@ -14,6 +14,68 @@ export const projects: Project[] = [
 
   /* ------------------------------------------------------------------ */
   {
+    id: "trackbot",
+    title: "Trackbot",
+    status: "completed",
+    tagline: "Pip: a cat-eared tracked desk robot with moods, memory, a forklift and his own phone app.",
+    cover: "/images/trackbot/hero.jpg",
+    tags: ["Fusion 360", "KiCad", "PCB", "ESP32", "Motor Control", "Sensors", "Web App", "Firmware", "3D Printing"],
+    links: [
+      { label: "GitHub repo", url: "https://github.com/Tejlilboy/Trackbot" },
+      { label: "Android app (APK)", url: "https://github.com/Tejlilboy/Trackbot/releases" }
+    ],
+    overview: [
+      "Trackbot, or Pip, is a small tracked robot that lives on a desk and has a personality, in the spirit of Anki's Cozmo. I designed the chassis, tracks, drivetrain and forklift from scratch. The top shell is by Dorian Todd, from the open-source Sesame project.",
+      "Pip has moods, remembers how he's been treated across power-offs, naps during a study timer, and gets stubborn when he's angry. You can drive him from any phone browser or from a full-screen Android app."
+    ],
+    built: [
+      "Chassis, 35-link-per-side track system and four-bar forklift arm, all modeled in Fusion 360",
+      "Custom 75 × 25 mm 2-layer KiCad PCB that carries the ESP32-S3, motor driver and IMU, with connectors for every other part",
+      "Drivetrain: two N20 90° worm-gear motors (one per side) on a DRV8833 driver",
+      "Personality engine in C++: mood states that drift with how he's treated, saved to flash, driving animated OLED eyes, LED glow, motion and sound",
+      "Sound bank of 99 clips synthesized with a Python script, picked without immediate repeats",
+      "Phone controller served by the robot over WebSocket: drive joystick, fork slider, pet pad, mood rings for happiness, energy and trust, live 8×8 distance view, focus timer and music streaming",
+      "Android app that finds the robot on the network and opens the controller full screen",
+      "Bench-test sketch that checks each part on its own before running the full firmware"
+    ],
+    parts: [
+      ["Microcontroller", "Seeed XIAO ESP32-S3"],
+      ["Drive", "2× N20 worm-gear motors + DRV8833"],
+      ["Forklift", "MG90S servo, four-bar arm"],
+      ["Sensors", "VL53L5CX 8×8 Time-of-Flight array, MPU6050 IMU"],
+      ["Output", "SSD1306 OLED face, WS2812B LED, PAM8302 amp + speaker"],
+      ["Board", "Custom 2-layer KiCad PCB"],
+      ["Power", "2S Li-ion → 3 A buck → 5 V"]
+    ],
+    challenges: [
+      { problem: "Off-the-shelf tracks didn't fit the chassis or the motor layout.",
+        solution: "I modeled my own track system in Fusion 360 (35 links per side) around Technic-style treads and the worm-gear motors." },
+      { problem: "Making a robot feel alive, not just remote-controlled.",
+        solution: "The 8×8 ToF sensor gives Pip 'sight' for hand tracking and wander mode, and mood values drift with how he's treated." },
+      { problem: "The copper-foil touch pad for petting wouldn't stay stuck inside the curved head.",
+        solution: "I dropped the pad and used the IMU instead: a couple of light taps count as petting and one tap is a knock. The phone app has a pet pad too." },
+      { problem: "The usual ESP32 servo library broke on the newer ESP32 board package, and the fork jittered at rest.",
+        solution: "I drive the servo straight from the ESP32's LEDC PWM hardware and stop the signal once the fork is resting." }
+    ],
+    gallery: [
+      { src: "/images/trackbot/hero.jpg", caption: "Pip with his eyes on and fork down" },
+      { src: "/images/trackbot/side.jpg", caption: "Side view: printed tracks, four-bar arm and glowing shell" },
+      { src: "/images/trackbot/app-drive.jpg", caption: "Phone controller: drive, pet pad, fork and mood rings" },
+      { src: "/images/trackbot/app-modes.jpg", caption: "Modes: free, follow, wander and sleep" },
+      { src: "/images/trackbot/app-focus.jpg", caption: "Focus timer: Pip naps until it ends" },
+      { src: "/images/trackbot/app-vision.jpg", caption: "Live 8×8 distance grid from the ToF sensor" },
+      { src: "/images/trackbot/app-music.jpg", caption: "Music tab: pick a song to stream to Pip" },
+      { src: "/images/trackbot/app-more.jpg", caption: "Live tuning sliders and memory" },
+      { src: "/images/trackbot/schematic.png", caption: "Schematic (KiCad)" },
+      { src: "/images/trackbot/pcb-layout.jpg", caption: "2-layer PCB layout" },
+      { src: "/images/trackbot/pcb-3d.png", caption: "3D board preview" },
+      { src: "/images/trackbot/pcb-unsoldered.jpg", caption: "Bare board" },
+      { src: "/images/trackbot/pcb-soldered.jpg", caption: "Board with the motor driver and IMU fitted" }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
     id: "quadbot",
     title: "Quadbot",
     status: "completed",
@@ -104,45 +166,6 @@ export const projects: Project[] = [
 
   /* ------------------------------------------------------------------ */
   {
-    id: "trackbot",
-    title: "Trackbot",
-    status: "in-progress",
-    tagline: "A tracked desk-robot companion with moods, memory and a forklift arm.",
-    cover: "",
-    tags: ["Fusion 360", "ESP32", "Motor Control", "Sensors", "Web App", "Firmware"],
-    links: [
-      { label: "GitHub repo", url: "https://github.com/Tejlilboy/Trackbot" }
-    ],
-    progress: "CAD done · firmware first draft written · custom PCB and final assembly next · class demo planned",
-    overview: [
-      "Trackbot is a small tracked robot that lives on a desk and has a personality, in the spirit of Anki's Cozmo. It's built on Quadbot's body with a drivetrain and track system I designed from scratch.",
-      "Trackbot has moods, remembers its day across power-offs, naps during a study timer, mirrors your arm for high fives, and gets stubborn when it's angry."
-    ],
-    built: [
-      "Complete Fusion 360 model, including a custom 35-link-per-side track system based on Lego Technic-style treads",
-      "Drivetrain: two N20 90° worm-gear motors (one per side) on a DRV8833 driver",
-      "Power: 2S Li-ion → 3 A buck → 5 V rail → XIAO ESP32-S3, with a custom PCB planned",
-      "Phone web app: dual joysticks (drive + forklift), mood rings for happiness, sadness and anger, manual override, live 8×8 ToF view, music streaming and a focus timer where Trackbot naps",
-      "Behaviors: daily routine with memory across power-offs, arm mirroring and high fives, sneezes, hiccups and zoomies"
-    ],
-    parts: [
-      ["Microcontroller", "Seeed XIAO ESP32-S3"],
-      ["Drive", "2× N20 worm-gear motors + DRV8833"],
-      ["Sensors", "8×8 Time-of-Flight array, IMU"],
-      ["Output", "OLED emote screen, forklift servo, speaker for chirps"],
-      ["Power", "2S Li-ion → 3 A buck → 5 V"]
-    ],
-    challenges: [
-      { problem: "Off-the-shelf tracks didn't fit the body or the motor layout.",
-        solution: "I modeled my own track system in Fusion 360 (35 links per side) around Technic-style treads and the worm-gear motors." },
-      { problem: "Making a robot feel alive, not just remote-controlled.",
-        solution: "The 8×8 ToF sensor gives Trackbot 'sight' for hand tracking and wander mode, and mood values drift with how it's treated." }
-    ],
-    gallery: []
-  },
-
-  /* ------------------------------------------------------------------ */
-  {
     id: "gripper",
     title: "Gripper Arm",
     status: "completed",
@@ -194,7 +217,7 @@ export const projects: Project[] = [
     cover: "",
     tags: ["ESP32", "LLM", "Audio", "Sensors"],
     links: [],
-    progress: "Next up after Trackbot",
+    progress: "Next up",
     overview: [
       "Deskbot is a stationary companion that acts as a physical extension an LLM can talk through. It listens, speaks, shows expressions on a color screen and follows a person's movement around the desk."
     ],

@@ -27,17 +27,17 @@ export const profile: Profile = {
   interests: ["Robotics", "Embedded systems", "PCB design", "Electronics", "FPV drones", "Human-robot interaction"],
 
   skills: [
-    { group: "Hardware", items: ["KiCad schematic + PCB layout", "Soldering & board bring-up", "Power distribution (Li-ion, buck regulators)", "Servo & DC motor drivers", "Sensors: ToF, IMU, joysticks", "OLED / TFT displays"] },
-    { group: "Software", items: ["C / C++ (Arduino framework)", "ESP32: LEDC PWM, WiFi AP, Bluetooth", "WebSockets", "HTML / CSS / JavaScript", "Android (Java)", "Bash scripting"] },
-    { group: "Tools", items: ["Fusion 360", "3D printing (FDM)", "Arduino IDE", "Git & GitHub", "Multimeter", "Linux / WSL"] }
+    { group: "Hardware", items: ["KiCad schematic + PCB layout", "Soldering & board bring-up", "Power distribution (Li-ion, buck regulators)", "Servo & DC motor drivers", "Sensors: ToF, IMU, joysticks (I²C, analog)", "OLED / TFT displays"] },
+    { group: "Software", items: ["C / C++ (Arduino framework)", "ESP32: LEDC PWM, WiFi, Bluetooth", "WebSockets", "HTML / CSS / JavaScript", "Android (Java)", "Bash scripting"] },
+    { group: "Tools", items: ["Autodesk Fusion & AutoCAD", "3D printing (Bambu Studio)", "Multisim", "Oscilloscope & multimeter", "Arduino IDE", "Git & GitHub", "Linux / WSL"] }
   ],
 
   experience: [
     {
-      title: "Part-time Administrative Assistant",
+      title: "Administrative Assistant",
       org: "Loyalty Tax Services, Queens, NY",
-      dates: "~5 years, part-time",
-      text: "Worked on a team handling client files each tax season: organizing documents, keeping records accurate, and hitting firm deadlines alongside coursework."
+      dates: "January 2022 – Present, part-time",
+      text: "Manage a shared network drive across 6 office computers, explain tax information and procedures to 500+ clients each tax season, and handle day-to-day office operations and data entry alongside coursework."
     }
   ]
 };

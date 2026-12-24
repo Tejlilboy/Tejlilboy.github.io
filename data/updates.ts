@@ -6,6 +6,12 @@ import type { Update } from "./types";
 
 export const updates: Update[] = [
   {
+    date: "2026-12-24",
+    project: "trackbot",
+    title: "Trackbot: built, with app and hardware files released",
+    text: "Pip is assembled on his custom PCB, and the screen, sensors, LED, motors and servo pass their bench tests. The repo now has the firmware, STL files, PCB Gerbers and an Android controller app. Next: tuning hand tracking and driving, and replacing a damaged audio amp."
+  },
+  {
     date: "2026-11-25",
     project: "trackbot",
     title: "Trackbot: firmware first draft done",

@@ -358,7 +358,7 @@ aside .panel + .panel { margin-top: 16px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; position: relative; }
 .gallery button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s, opacity .3s; }
+.gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s, opacity .3s; }
 .gallery button:hover img { transform: scale(1.04); }
 .gallery figcaption { font: 12px var(--mono); color: var(--muted); padding: 8px 10px; background: var(--surface); }
 
